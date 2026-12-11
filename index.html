@@ -1,579 +1,626 @@
-<!-- Author: Zhizheng Wang-->
-<!-- Projects: Personal Portfolio-->
-
 <!DOCTYPE html>
+<!-- Zhizheng Wang · Personal Portfolio -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Portfolio</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="mediaqueries.css" />
-  </head>
-  <body>
-    <!-- Desktop Navigation -->
-    <nav id="desktop-nav">
-      <div class="logo">
-        <img src="./assets/logo.png" alt="Zhizheng Wang Logo" />
-      </div>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#interests">Interests</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+    <title>Zhizheng Wang · AI/ML Engineer</title>
+    <meta
+      name="description"
+      content="Zhizheng Wang is an AI/ML engineer and M.S. Data Science student at the University of Michigan, building LLM applications and computer vision systems."
+    />
+    <meta name="theme-color" content="#1d5a85" />
 
-    <!-- Hamburger Navigation -->
-    <nav id="hamburger-nav">
-      <div class="logo">
-        <img src="./assets/logo.png" alt="Zhizheng Wang Logo" />
-      </div>
-      <div class="hamburger-menu">
-        <div class="hamburger-icon" onclick="toggleMenu()">
-          <span></span>
-          <span></span>
-          <span></span>
+    <!-- Social preview (LinkedIn, iMessage, Slack, etc.) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Zhizheng Wang · AI/ML Engineer" />
+    <meta
+      property="og:description"
+      content="Building LLM applications and computer vision systems, from data to deployment."
+    />
+    <meta property="og:url" content="https://zhizheng28.github.io/web/" />
+    <meta
+      property="og:image"
+      content="https://zhizheng28.github.io/web/assets/images/headshot.jpg"
+    />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" type="image/png" href="./assets/logos/favicon.png" />
+    <link rel="apple-touch-icon" href="./assets/logos/logo-192.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Apply saved theme before paint to avoid a flash -->
+    <script>
+      (function () {
+        var t = localStorage.getItem("theme");
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+  </head>
+
+  <body>
+    <div class="goban" aria-hidden="true">
+      <!-- AlphaGo (B) vs Lee Sedol (W), Game 4, 13 March 2016: position after move 78, Lee Sedol's famous "hand of God" wedge (L11). Lee won; the only human win of the match. Record: homepages.cwi.nl/~aeb/go/games/games/AlphaGo/LeeSedol/4.sgf -->
+      <svg class="goban__board" preserveAspectRatio="xMidYMid slice" viewBox="0 0 860 860" focusable="false">
+        <defs>
+          <linearGradient id="kaya" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#efd6a6"/><stop offset=".55" stop-color="#e6c286"/><stop offset="1" stop-color="#dcb16d"/>
+          </linearGradient>
+            <radialGradient id="stoneB" cx="36%" cy="30%" r="72%">
+              <stop offset="0" stop-color="#62666e"/><stop offset=".38" stop-color="#25272c"/><stop offset="1" stop-color="#0a0b0d"/>
+            </radialGradient>
+            <radialGradient id="stoneW" cx="36%" cy="30%" r="75%">
+              <stop offset="0" stop-color="#ffffff"/><stop offset=".65" stop-color="#f3f0e9"/><stop offset="1" stop-color="#d9d2c4"/>
+            </radialGradient>
+            <filter id="stoneShadow" x="-40%" y="-40%" width="180%" height="180%">
+              <feDropShadow dx="1.5" dy="2.5" stdDeviation="2.2" flood-color="#3b2a14" flood-opacity=".35"/>
+            </filter>
+          </defs>
+        <rect class="goban__wood" width="860" height="860" rx="18" fill="url(#kaya)"/>
+        <path class="goban__lines" d="M78 34V826M34 78H826M122 34V826M34 122H826M166 34V826M34 166H826M210 34V826M34 210H826M254 34V826M34 254H826M298 34V826M34 298H826M342 34V826M34 342H826M386 34V826M34 386H826M430 34V826M34 430H826M474 34V826M34 474H826M518 34V826M34 518H826M562 34V826M34 562H826M606 34V826M34 606H826M650 34V826M34 650H826M694 34V826M34 694H826M738 34V826M34 738H826M782 34V826M34 782H826"/>
+        <path class="goban__edge" d="M34 34H826V826H34Z"/>
+        <g class="goban__stars"><circle cx="166" cy="166" r="4"/><circle cx="166" cy="430" r="4"/><circle cx="166" cy="694" r="4"/><circle cx="430" cy="166" r="4"/><circle cx="430" cy="430" r="4"/><circle cx="430" cy="694" r="4"/><circle cx="694" cy="166" r="4"/><circle cx="694" cy="430" r="4"/><circle cx="694" cy="694" r="4"/></g>
+        <g class="goban__stones"><circle cx="78" cy="430" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="78" cy="694" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="122" cy="166" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="122" cy="298" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="122" cy="430" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="122" cy="474" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="122" cy="606" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="166" cy="122" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="166" cy="430" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="166" cy="474" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="166" cy="694" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="210" cy="122" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="210" cy="166" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="210" cy="342" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="210" cy="386" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="210" cy="430" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="210" cy="650" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="210" cy="694" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="254" cy="122" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="254" cy="166" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="254" cy="254" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="254" cy="298" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="254" cy="342" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="254" cy="386" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="254" cy="474" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="254" cy="694" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="254" cy="738" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="298" cy="210" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="298" cy="254" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="298" cy="298" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="298" cy="342" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="342" cy="122" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="342" cy="166" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="342" cy="210" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="342" cy="430" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="386" cy="166" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="386" cy="474" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="386" cy="738" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="430" cy="298" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="430" cy="386" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="474" cy="386" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="474" cy="474" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="518" cy="122" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="518" cy="254" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="518" cy="342" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="518" cy="386" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="562" cy="122" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="562" cy="166" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="562" cy="210" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="562" cy="254" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="562" cy="298" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="562" cy="342" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="562" cy="386" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="562" cy="430" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="562" cy="474" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="562" cy="694" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="606" cy="78" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="606" cy="122" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="606" cy="166" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="606" cy="210" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="606" cy="254" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="606" cy="298" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="606" cy="342" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="606" cy="386" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="606" cy="430" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="606" cy="738" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="650" cy="386" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="650" cy="430" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="650" cy="694" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="650" cy="738" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="694" cy="166" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="694" cy="386" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="694" cy="430" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="694" cy="650" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="694" cy="738" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="738" cy="386" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="738" cy="430" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="738" cy="694" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/></g>
+        <circle class="goban__m37" cx="474" cy="386" r="20.9"/>
+      </svg>
+    </div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ========== Navigation ========== -->
+    <header class="nav" id="nav">
+      <div class="container nav__inner">
+        <a href="#top" class="nav__logo" aria-label="Back to top">
+          <img src="./assets/logos/logo-192.png" alt="" width="36" height="36" />
+          <span>Zhizheng Wang</span>
+        </a>
+
+        <nav class="nav__links" id="nav-links" aria-label="Primary">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
+          <a href="#life">Life</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav__actions">
+          <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </button>
+          <a class="btn btn--small btn--primary nav__cta" href="./assets/Resume.pdf" target="_blank" rel="noopener">Resume</a>
+          <button class="icon-btn nav__burger" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+            <span></span><span></span><span></span>
+          </button>
         </div>
-        <div class="menu-links">
-          <ul>
-            <li><a href="#about" onclick="toggleMenu()">About</a></li>
-            <li><a href="#education" onclick="toggleMenu()">Education</a></li>
-            <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
-            <li><a href="#skills" onclick="toggleMenu()">Skills</a></li>
-            <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
-            <li><a href="#interests" onclick="toggleMenu()">Interests</a></li>
-            <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ========== Hero ========== -->
+      <section class="hero" id="top">
+        <div class="container hero__inner">
+          <div class="hero__text reveal">
+            <p class="pill"><span class="pill__dot"></span>Open to full-time AI/ML Engineering roles · 2027</p>
+            <h1 class="hero__name">Hi, I'm Zhizheng <span class="hero__alias">(John)</span><span class="accent">.</span></h1>
+            <p class="hero__role">AI/ML Engineer <span class="muted">M.S. Data Science @ University of Michigan</span></p>
+            <p class="hero__tagline">
+              I build
+              <span class="typer" data-words='["agentic AI systems.","LLM pipelines.","interpretable models.","AI that saves people time.","onion detectors (really)."]'>agentic AI systems.</span><br />
+              Most recently at HERE Technologies, working on petabyte-scale mobility data.
+            </p>
+            <div class="hero__cta">
+              <a class="btn btn--primary" href="#projects">See my work</a>
+              <a class="btn btn--ghost" href="./assets/Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+            </div>
+            <div class="socials">
+              <a href="https://github.com/Zhizheng28" target="_blank" rel="noopener" aria-label="GitHub">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/zhizheng-wang28/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+              </a>
+              <a href="https://www.instagram.com/zhizheng_w28/" target="_blank" rel="noopener" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="stroke"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
+              </a>
+              <a href="mailto:zhizhengwang28@gmail.com" aria-label="Email">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="stroke"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero__photo reveal">
+            
+            <div class="hero__photo-ring">
+              <img src="./assets/images/headshot.jpg" alt="Professional headshot of Zhizheng Wang" width="800" height="800" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== About ========== -->
+      <section class="section" id="about">
+        <div class="container">
+          <header class="section__head reveal">
+            <span class="eyebrow">About</span>
+            <h2>A little about me</h2>
+          </header>
+
+          <div class="about reveal">
+            <figure class="about__photo">
+              <img src="./assets/images/life-michigan-skyline.jpg" alt="Zhizheng in a Michigan hoodie overlooking a city skyline" loading="lazy" width="750" height="1000" />
+            </figure>
+
+            <div class="about__text">
+              <p class="lead">
+                I'm Zhizheng, an AI/ML engineer finishing my M.S. in Data Science at the
+                University of Michigan. I like big, messy, real-world data, and I like
+                finding out what's wrong with it before anyone builds on top of it.
+              </p>
+              <p>
+                This past summer at <strong>HERE Technologies</strong>, I worked with petabyte-scale
+                vehicle trajectory data. I caught a labeling bug hiding in multi-leg U-turns,
+                built forecasting models that beat the existing baseline, shipped an
+                agentic research assistant on AWS Bedrock, and filed invention disclosures.
+                This fall, I led a student consulting team that built AI automations for a Detroit
+                growth-advisory firm.
+              </p>
+              <p>
+                I studied Cognitive Science alongside Data Science, so I care a lot about whether
+                people can actually <em>trust</em> a model. That's why my research at PRISM turns
+                neural networks into readable physics formulas instead of black boxes.
+              </p>
+              <p>
+                Away from the keyboard, you'll find me at a Go board, on a climbing wall, in the
+                weight room, or out fishing.
+              </p>
+
+              <dl class="facts">
+                <div><dt>Focus</dt><dd>Agentic AI · LLMs · Interpretable ML</dd></div>
+                <div><dt>Most recently</dt><dd>SWE Intern @ HERE Technologies</dd></div>
+                <div><dt>Graduating</dt><dd>May 2027</dd></div>
+                <div><dt>Based in</dt><dd>Ann Arbor, MI</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== Experience ========== -->
+      <section class="section section--alt" id="experience">
+        <div class="container">
+          <header class="section__head reveal">
+            <span class="eyebrow">Experience</span>
+            <h2>Where I've worked</h2>
+          </header>
+
+          <ol class="timeline">
+            <li class="job reveal">
+              <div class="job__meta">
+                <span class="job__date">Sep 2026 – Dec 2026</span>
+                <span class="job__place">Detroit, MI · Remote</span>
+              </div>
+              <div class="job__body">
+                <h3>Project Manager &amp; Technical Consultant <span class="at">@ The BTL Group</span></h3>
+                <p class="job__org">Detroit growth-advisory firm · via UMich Project Management &amp; Consulting</p>
+                <ul>
+                  <li>Assessed the client's business processes and delivered AI automations that save their team hours every week.</li>
+                  <li>Built an AI email digest that prioritizes executive inboxes and drafts replies for human review.</li>
+                  <li>Built OCR + LLM contact capture into the client's CRM and a Gmail add-on that writes pre-meeting briefs.</li>
+                  <li>Served as PM: ran scoping and status reports, finished the scope early, added an extra deliverable, and co-wrote the handoff handbook.</li>
+                </ul>
+                <div class="tags"><span>LLMs</span><span>OCR</span><span>Automation</span><span>Client Consulting</span></div>
+              </div>
+            </li>
+
+            <li class="job reveal">
+              <div class="job__meta">
+                <span class="job__date">May 2026 – Aug 2026</span>
+                <span class="job__place">Chicago, IL</span>
+              </div>
+              <div class="job__body">
+                <h3>Software Engineer Intern <span class="at">@ HERE Technologies</span></h3>
+                <p class="job__org">Research &amp; Development · mapping and location data</p>
+                <ul>
+                  <li>Processed petabyte-scale vehicle trajectory data across the U.S. to generate insights for routing, last-mile delivery, and autonomous-fleet teams.</li>
+                  <li>Found that <strong>multi-leg U-turns were being misclassified</strong>, corrected every case with multi-source data matching and built validation pipelines so it doesn't happen again.</li>
+                  <li>Built and validated demand-forecasting models (LSTM, Temporal CNN, GNN, XGBoost, Transformer) that <strong>outperformed the existing baseline</strong>.</li>
+                  <li>Built an agentic AI system on AWS Bedrock AgentCore with an MCP server so the team can query Origin–Destination trip data in real time.</li>
+                  <li>Filed <strong>invention disclosures</strong> as lead inventor, covering intersection analysis, turn prediction, roundabout characterization, and data validation.</li>
+                </ul>
+                <figure class="job__photo"><img src="./assets/images/here-office.jpg" alt="Zhizheng standing in front of the HERE Technologies company history wall at the Chicago office" loading="lazy" /><figcaption>At the HERE Chicago office, summer 2026</figcaption></figure>
+                <div class="tags"><span>Agentic AI</span><span>AWS Bedrock</span><span>MCP</span><span>GNNs</span><span>Transformers</span><span>XGBoost</span></div>
+              </div>
+            </li>
+
+            <li class="job reveal">
+              <div class="job__meta">
+                <span class="job__date">Jan 2026 – Present</span>
+                <span class="job__place">Ann Arbor, MI</span>
+              </div>
+              <div class="job__body">
+                <h3>Data Scientist <span class="at">@ PRISM Research Team</span></h3>
+                <p class="job__org">Process Reasoning &amp; Interpretable System for Manufacturing · University of Michigan · PI: Jeffrey Abell</p>
+                <ul>
+                  <li>Develop physics-informed Kolmogorov–Arnold Networks (KANs) as interpretable surrogate models for milling chatter and machining stability.</li>
+                  <li>Train KANs on simulated stability-lobe and frequency-response data, then prune them to extract the explicit formulas the model learns.</li>
+                  <li>Compare those formulas with established milling theory (Tobias–Fishwick) to validate the learned physics and investigate where they diverge.</li>
+                </ul>
+                <div class="tags"><span>KANs</span><span>Physics-Informed ML</span><span>Interpretability</span><span>Model Pruning</span></div>
+              </div>
+            </li>
+
+            <li class="job reveal">
+              <div class="job__meta">
+                <span class="job__date">Sep 2025 – May 2026</span>
+                <span class="job__place">Ann Arbor, MI</span>
+              </div>
+              <div class="job__body">
+                <h3>Data Analyst <span class="at">@ Michigan Center for Youth Justice</span></h3>
+                <p class="job__org">University of Michigan School of Public Health</p>
+                <ul>
+                  <li>Built NLP/LLM pipelines that turned <strong>thousands of agency reports</strong> into data the center could use to compare agency performance.</li>
+                  <li>Developed a Python system that automates PDF parsing and storage, turning reports into database-ready data.</li>
+                  <li>Applied LLM-based theme extraction and keyword curation to improve summaries and surface violation trends.</li>
+                </ul>
+                <div class="tags"><span>LLMs</span><span>NLP</span><span>Python</span><span>Document AI</span></div>
+              </div>
+            </li>
+
+            <li class="job reveal">
+              <div class="job__meta">
+                <span class="job__date">Feb 2024 – Sep 2024</span>
+                <span class="job__place">Athens, GA</span>
+              </div>
+              <div class="job__body">
+                <h3>Undergraduate Researcher <span class="at">@ THINC Lab</span></h3>
+                <p class="job__org">
+                  Intelligent Thought and Action Lab · University of Georgia · PI: Prashant Doshi ·
+                  <a href="http://thinc.cs.uga.edu" target="_blank" rel="noopener">thinc.cs.uga.edu ↗</a>
+                </p>
+                <ul>
+                  <li>Taught a robot sorting line to spot onions. I curated the image dataset that took our YOLO model to <strong>near-perfect detection accuracy</strong>.</li>
+                  <li>Automated data workflows with Python scripts for camera calibration and data extraction.</li>
+                  <li>Integrated and fine-tuned YOLOv8 inside the lab's PrecisionSort software for continuous performance gains.</li>
+                </ul>
+                <div class="tags"><span>YOLOv8</span><span>Computer Vision</span><span>Automation</span><span>Python</span></div>
+              </div>
+            </li>
+
+            <li class="job job--compact reveal">
+              <div class="job__meta">
+                <span class="job__date">2021 – 2025</span>
+                <span class="job__place">Athens, GA · Little Rock, AR</span>
+              </div>
+              <div class="job__body">
+                <h3>Teaching &amp; Community</h3>
+                <ul class="mini">
+                  <li><strong>Peer Tutor, Stats / CS / Math</strong> · UGA Office for Student Success · Jan 2024 – May 2025. Mentored students through one-on-one and group Study Pod sessions.</li>
+                  <li><strong>Student Assistant</strong> · UGA Data Science &amp; AI Camp · Jul 2024. Guided students through hands-on coding and data science.</li>
+                  <li><strong>Volunteer</strong> · U.S. Kids Golf · 2021 – 2025. Ran registration, scoring, and awards for youth tournaments.</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ========== Projects ========== -->
+      <section class="section" id="projects">
+        <div class="container">
+          <header class="section__head reveal">
+            <span class="eyebrow">Projects</span>
+            <h2>Things I've built</h2>
+            <p class="section__sub">A mix of LLM, computer vision, privacy, and causal work, from class projects to research.</p>
+          </header>
+
+          <div class="projects">
+            <article class="project reveal">
+              <div class="project__visual v1">
+                <strong>Large Language Models</strong>
+                <span>Mistral-7B · LoRA</span>
+              </div>
+              <div class="project__body">
+                <h3>Poet Impersonator</h3>
+                <p>
+                  Fine-tuned Mistral-7B with LoRA on thousands of poems to write in the style of famous poets
+                  (yes, including Robert Frost). I built an authorship classifier to grade the outputs and
+                  iterated on generation until the styles came through.
+                </p>
+                <div class="tags"><span>Mistral-7B</span><span>LoRA</span><span>Python</span><span>Text Classification</span></div>
+                <!-- TODO: add repo link -->
+              </div>
+            </article>
+
+            <article class="project reveal">
+              <div class="project__visual v2">
+                <strong>Multimodal AI</strong>
+                <span>MedCLIP-SAMv2 · P2SAM</span>
+              </div>
+              <div class="project__body">
+                <h3>Language-Driven Lesion Tracking with MLLMs</h3>
+                <p>
+                  A zero-shot pipeline that grounds text descriptions to lesions in longitudinal X-rays
+                  using MedCLIP-SAMv2 and P2SAM, with no task-specific training. It detects
+                  clinically meaningful trends across hundreds of scans.
+                </p>
+                <div class="tags"><span>PyTorch</span><span>MedCLIP-SAMv2</span><span>P2SAM</span><span>Zero-shot</span></div>
+                <!-- TODO: add repo link -->
+              </div>
+            </article>
+
+            <article class="project reveal">
+              <div class="project__visual v3">
+                <strong>LLM Privacy</strong>
+                <span>Differential Privacy</span>
+              </div>
+              <div class="project__body">
+                <h3>Differentially Private Prompt Cache Sharing</h3>
+                <p>
+                  LLM prompt caches leak information, because a fast reply can tell an attacker someone else sent
+                  the same prompt. We share a cached prefix only after enough users have sent it, and add
+                  differential-privacy noise to that count. Simulated on WildChat and tested against two attacks.
+                </p>
+                <div class="tags"><span>Differential Privacy</span><span>LLM Security</span><span>Python</span></div>
+                <!-- TODO: add repo link -->
+              </div>
+            </article>
+
+            <article class="project reveal">
+              <div class="project__visual v4">
+                <strong>Data Visualization</strong>
+                <span>D3.js · Python</span>
+              </div>
+              <div class="project__body">
+                <h3>America's Data Center Explosion</h3>
+                <p>
+                  An interactive D3 map of the infrastructure behind AI. Data centers cluster in affordable areas within wealthy regions,
+                  and almost none report their water use publicly.
+                </p>
+                <div class="tags"><span>D3.js</span><span>JavaScript</span><span>Python</span><span>Geospatial</span></div>
+                <!-- TODO: add repo / live link -->
+              </div>
+            </article>
+
+            <article class="project reveal">
+              <div class="project__visual v5">
+                <strong>Causal Inference</strong>
+                <span>R · Python</span>
+              </div>
+              <div class="project__body">
+                <h3>Does Exercise Lower Blood Pressure? A Causal Study</h3>
+                <p>
+                  Estimated the effect of physical activity on systolic blood pressure using outcome regression,
+                  PSM, IPW, and AIPW with careful confounder adjustment. The surprising result
+                  held across every method and led to a deep dive into residual confounding.
+                </p>
+                <div class="tags"><span>R</span><span>Python</span><span>Propensity Scores</span><span>AIPW</span></div>
+                <!-- TODO: add repo link -->
+              </div>
+            </article>
+
+            <article class="project reveal">
+              <div class="project__visual v6">
+                <strong>Computer Vision</strong>
+                <span>CNNs · SRCNN</span>
+              </div>
+              <div class="project__body">
+                <h3>Fixing Data Imbalance in Sports Images</h3>
+                <p>
+                  Compared six resampling strategies, including SRCNN super-resolution and wavelet synthesis,
+                  on a sports image dataset. Every architecture improved, and simpler CNNs like AlexNet and VGG16 gained the most.
+                </p>
+                <div class="tags"><span>Python</span><span>CNNs</span><span>SRCNN</span><span>Data Augmentation</span></div>
+                <!-- TODO: add repo link -->
+              </div>
+            </article>
+          </div>
+
+          <!-- More projects -->
+          <h3 class="more__title reveal">More projects</h3>
+          <ul class="more reveal">
+            <li>
+              <div><strong>Stocks &amp; Essentials</strong><span>Do energy stocks predict next month's gas prices? Turns out yes. Built on decades of BLS and market data.</span></div>
+              <span class="more__tech">Python · scikit-learn · marimo</span>
+            </li>
+            <li>
+              <div><strong>Student Budget Meal Planner</strong><span>An AI tool that turns a gym goal into a high-protein grocery cart, and tracks savings toward Michigan game tickets. Business+Tech Innovation Jam, FinTech track.</span></div>
+              <span class="more__tech">AI · FinTech · Product</span>
+            </li>
+            <li>
+              <div><strong>Urban Heat Island Prediction</strong><span>Predicted heat intensity across NYC from satellite imagery, building footprints, and weather data.</span></div>
+              <span class="more__tech">Python · Remote Sensing</span>
+            </li>
+            <li>
+              <div><strong>S&amp;P 500 Volatility Forecasting</strong><span>Decades of prices and a family of ARMA–GARCH models, with a short-horizon volatility forecast.</span></div>
+              <span class="more__tech">R · rugarch · Python</span>
+            </li>
+            <li>
+              <div><strong>F1 Analytics Platform</strong><span>A normalized SQL database of Formula 1 history with a React front end for analytical queries.</span></div>
+              <span class="more__tech">MySQL · React · JavaScript</span>
+            </li>
+            <li>
+              <div><strong>Image Gallery App</strong><span>A JavaFX app that searches the iTunes API, with multithreaded image downloads.</span></div>
+              <span class="more__tech">Java · JavaFX · Maven</span>
+            </li>
           </ul>
         </div>
-      </div>
-    </nav>
+      </section>
 
-    <!-- Profile Section -->
-    <section id="profile">
-      <div class="section__pic-container">
-        <img src="./assets/profile-pic-zz.png" alt="Profile" />
-      </div>
-      <div class="section__text">
-        <p class="section__text__p1">Hello, I'm</p>
-        <h1 class="title">Zhizheng Wang</h1>
-        <p class="section__text__p2">
-          Data Scientist <br />
-          Problem Solver <br />
-          Lifelong Learner
-        </p>
-        <div class="btn-container">
-          <button
-            class="btn btn-color-2"
-            onclick="window.open('./assets/Resume.pdf')"
-          >
-            <span class="desktop-text">Download CV</span>
-            <span class="mobile-text">CV</span>
-          </button>
-          <button class="btn btn-color-1" onclick="location.href ='#contact'">
-            <span class="desktop-text">Contact Info</span>
-            <span class="mobile-text">Contact</span>
-          </button>
-        </div>
-        <div id="socials-container">
-          <a
-            href="https://www.linkedin.com/in/zhizheng-wang28/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="./assets/linkedin.png"
-              alt="My Linkedin Profile"
-              class="icon"
-            />
-          </a>
-          <a
-            href="https://github.com/Zhizheng28"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="./assets/github.png"
-              alt="My Github Profile"
-              class="icon"
-            />
-          </a>
-          <a
-            href="https://www.instagram.com/zhizheng_w28/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="./assets/instagram.png"
-              alt="My Github Profile"
-              class="icon"
-            />
-          </a>
-        </div>
-      </div>
-    </section>
+      <!-- ========== Skills ========== -->
+      <section class="section section--alt" id="skills">
+        <div class="container">
+          <header class="section__head reveal">
+            <span class="eyebrow">Skills</span>
+            <h2>My toolkit</h2>
+          </header>
 
-    <!-- About Section -->
-    <section id="about">
-      <p class="section__text__p1">Get To Know More</p>
-      <h1 class="title">About Me</h1>
-      <div class="section-container">
-        <div class="section__pic-container">
-          <img
-            src="./assets/about-pic1.png"
-            alt="Profile picture"
-            class="about-pic"
-          />
-        </div>
-        <div class="about-details-container">
-          <div class="text-container">
-            <p>
-              Zhizheng Wang is a curious and driven data scientist with a passion for turning complex problems into actionable insights. 
-              Beyond crunching numbers and analyzing data, he thrives on research, mentoring others, 
-              and exploring new ways to learn and grow. Always seeking challenges, 
-              Zhizheng combines creativity and analytical thinking to make an impact in every project he tackles.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Education Section -->
-    <section id="education">
-      <p class="section__text__p1">Learn About My</p>
-      <h1 class="title">Education</h1>
-      <div class="education-container">
-        <div class="education-entry">
-          <div class="school-logo">
-            <img
-              src="./assets/umich-logo.png"
-              alt="University of Michigan Logo"
-            />
-          </div>
-          <div class="education-info">
-            <div class="school-header">
-              <h2>University of Michigan - Ann Arbor, MI</h2>
-              <span class="education-date"
-                >August 2025 - May 2027 (Expected)</span
-              >
+          <div class="skills">
+            <div class="skill-group reveal">
+              <h3>AI &amp; Machine Learning</h3>
+              <div class="tags tags--lg">
+                <span>Agentic AI</span><span>Large Language Models</span><span>Deep Learning</span><span>Computer Vision</span>
+                <span>NLP</span><span>Reinforcement Learning</span><span>Interpretable ML (KANs)</span><span>Time Series</span>
+                <span>Causal Inference</span><span>Model Optimization</span>
+              </div>
             </div>
-            <p class="degree">M.S. in Data Science</p>
-            <p class="gpa">GPA: 4.00/4.00</p>
-          </div>
-        </div>
-        <div class="education-entry">
-          <div class="school-logo">
-            <img src="./assets/uga-logo.png" alt="University of Georgia Logo" />
-          </div>
-          <div class="education-info">
-            <div class="school-header">
-              <h2>University of Georgia - Athens, GA</h2>
-              <span class="education-date">August 2021 - May 2025</span>
+            <div class="skill-group reveal">
+              <h3>AI Tools</h3>
+              <div class="tags tags--lg">
+                <span>OpenAI</span><span>AWS Bedrock AgentCore</span><span>MCP</span><span>OpenRouter</span>
+                <span>Claude Code</span><span>GitHub Copilot</span><span>LoRA Fine-Tuning</span>
+              </div>
             </div>
-            <p class="degree">
-              B.S. in Data Science<br />
-              B.A. in Cognitive Science
-            </p>
-            <p class="gpa">Minor: Computer Science<br />GPA: 3.85/4.00</p>
-            <ul class="honors">
-              <li>Magna Cum Laude</li>
-              <li>Classic City Scholar (4 years)</li>
-              <li>Dean’s List (8 Semesters)</li>
-            </ul>
+            <div class="skill-group reveal">
+              <h3>Languages &amp; Web</h3>
+              <div class="tags tags--lg"><span>Python</span><span>SQL</span><span>R</span><span>Java</span><span>JavaScript</span><span>React</span><span>HTML / CSS</span></div>
+            </div>
+            <div class="skill-group reveal">
+              <h3>Data &amp; Cloud</h3>
+              <div class="tags tags--lg">
+                <span>AWS</span><span>Spark</span><span>PyTorch</span><span>Pandas</span><span>NumPy</span><span>scikit-learn</span>
+                <span>XGBoost</span><span>Jupyter</span><span>Tableau</span><span>Power BI</span><span>D3.js</span><span>Excel</span><span>Git / GitHub</span>
+              </div>
+            </div>
+            <div class="skill-group skill-group--wide reveal">
+              <h3>Analytics &amp; Business</h3>
+              <div class="tags tags--lg tags--quiet">
+                <span>Data Mining</span><span>Statistical Modeling</span><span>Data Quality Validation</span><span>Business Analysis</span>
+                <span>Project Management</span><span>Client Consulting</span>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- Certifications -->
-      <div class="certifications-container">
-        <h3>Certifications</h3>
-        <ul>
-          <li>Certificate in Innovation & Entrepreneurship (IP)</li>
-          <li>IBM Data Science Professional Certificate (IP)</li>
-        </ul>
-      </div>
-    </section>
+      <!-- ========== Education ========== -->
+      <section class="section" id="education">
+        <div class="container">
+          <header class="section__head reveal">
+            <span class="eyebrow">Education</span>
+            <h2>Where I've studied</h2>
+          </header>
 
-    <!-- Experience Section (clean version, no bold text) -->
-    <section id="experience">
-      <p class="section__text__p1">Journey Through My</p>
-      <h1 class="title">Experience</h1>
+          <div class="edu">
+            <article class="edu__card reveal">
+              <img src="./assets/logos/umich.png" alt="University of Michigan logo" class="edu__logo" loading="lazy" />
+              <div>
+                <h3>University of Michigan</h3>
+                <p class="edu__degree">M.S. in Data Science</p>
+                <p class="muted">Ann Arbor, MI · Aug 2025 – May 2027 (expected)</p>
+                <p class="edu__gpa">GPA 3.86 / 4.00</p>
+              </div>
+            </article>
 
-      <div class="experience-containers">
+            <article class="edu__card reveal">
+              <img src="./assets/logos/uga.png" alt="University of Georgia logo" class="edu__logo" loading="lazy" />
+              <div>
+                <h3>University of Georgia</h3>
+                <p class="edu__degree">B.S. Data Science · B.A. Cognitive Science · Minor in Computer Science</p>
+                <p class="muted">Athens, GA · Aug 2021 – May 2025</p>
+                <p class="edu__gpa">GPA 3.85 / 4.00</p>
+                <div class="tags"><span>Magna Cum Laude</span><span>Classic City Scholar</span><span>Dean's List</span><span>Certificate in Computing</span></div>
+              </div>
+            </article>
+          </div>
 
-        <!-- Michigan Center for Youth Justice -->
-        <div class="experience-card">
-          <img src="./assets/data-engineer.png" alt="Experience icon" class="icon" />
-          <div class="experience-content">
-            <h3>Michigan Center for Youth Justice (MCYJ)</h3>
-            <span>Data Analyst | September 2025 - Present | Ann Arbor, MI</span>
+          <div class="certs reveal">
+            <h3>Certifications</h3>
             <ul>
-              <li>Developed NLP-based parsing pipelines to extract structured features from juvenile justice case reports.</li>
-              <li>Processed and cleaned longitudinal and text-based juvenile justice data for analysis.</li>
-              <li>Analyzed patterns in incidents and case outcomes to identify key trends over time.</li>
+              <li><strong>AWS Certified Cloud Practitioner</strong><span>Amazon Web Services</span></li>
+              <li><strong>IBM Data Science Professional Certificate</strong><span>IBM · Coursera</span></li>
+              <li><strong>Project Management &amp; Consulting Certificate</strong><span>University of Michigan</span></li>
+              <li><strong>Innovation &amp; Entrepreneurship Certificate</strong><span>University of Michigan</span></li>
             </ul>
           </div>
         </div>
+      </section>
 
-        <!-- PRISM -->
-        <div class="experience-card">
-          <img src="./assets/manufacture.png" alt="Experience icon" class="icon" />
-          <div class="experience-content">
-            <h3>Process Reasoning & Interpretable System for Manufacturing (PRISM)</h3>
-            <span>Graduate Student Researcher (Data Scientist) | January 2026 - Present | Ann Arbor, MI</span>
-            <ul>
-              <li>Develop interpretable neural network surrogate models for manufacturing systems using real-world data.</li>
-              <li>Perform data preprocessing, exploratory analysis, and feature engineering to support AI modeling.</li>
-              <li>Collaborate with the team to validate model behavior and interpret results.</li>
-            </ul>
-          </div>
+      <!-- ========== Life / Interests ========== -->
+      <section class="section section--alt" id="life">
+        <div class="container">
+          <header class="section__head reveal">
+            <span class="eyebrow">Beyond the code</span>
+            <h2>When I'm not training models</h2>
+            <p class="section__sub">Hobbies, competitions, and the occasional very good dog.</p>
+          </header>
+
+          <ul class="funfacts reveal">
+            <li><span class="stone-mark stone-mark--b" aria-hidden="true"></span><span>Won 1st place at a Go tournament. Strategy is strategy, on the board or in a model.</span></li>
+            <li><span class="stone-mark stone-mark--w" aria-hidden="true"></span><span>Have trained a neural network whose entire job was finding onions.</span></li>
+            <li><span class="stone-mark stone-mark--b" aria-hidden="true"></span><span>Took weight training for college credit, and never stopped.</span></li>
+            <li><span class="stone-mark stone-mark--w" aria-hidden="true"></span><span>Once pitched a FinTech app that measures your savings in Chipotle bowls.</span></li>
+          </ul>
+
+          <div class="life-group">
+              <h3 class="life-group__title">Go · 围棋</h3>
+              <div class="gallery gallery--3">
+                <figure class="reveal"><img src="./assets/images/life-go-trophy.jpg" alt="Zhizheng holding a first-place trophy at a Go tournament" loading="lazy" /></figure>
+                <figure class="reveal"><img src="./assets/images/life-go-match-2026.jpg" alt="Zhizheng concentrating during a Go match" loading="lazy" /></figure>
+                <figure class="reveal"><img src="./assets/images/life-go-match.jpg" alt="Zhizheng playing Go at a competition" loading="lazy" /></figure>
+              </div>
+            </div>
+            <div class="life-group">
+              <h3 class="life-group__title">Sports</h3>
+              <div class="gallery gallery--3">
+                <figure class="reveal"><img src="./assets/images/life-climbing.jpg" alt="Zhizheng with friends at a rock climbing gym" loading="lazy" /></figure>
+                <figure class="reveal"><img src="./assets/images/life-weightlifting.jpg" alt="Zhizheng working out in a gym" loading="lazy" /></figure>
+                <figure class="reveal"><img src="./assets/images/life-billiards.jpg" alt="Zhizheng playing pool in a team jersey" loading="lazy" /></figure>
+              </div>
+            </div>
+            <div class="life-group">
+              <h3 class="life-group__title">Outdoors</h3>
+              <div class="gallery gallery--3">
+                <figure class="reveal"><img src="./assets/images/life-fishing.jpg" alt="Zhizheng holding a large redfish on a boat" loading="lazy" /></figure>
+                <figure class="reveal"><img src="./assets/images/life-dunes.jpg" alt="Two people walking on sand dunes overlooking a lake" loading="lazy" /></figure>
+                <figure class="reveal"><img src="./assets/images/life-dog.jpg" alt="Zhizheng outdoors with a golden retriever" loading="lazy" /></figure>
+              </div>
+            </div>
+            <div class="life-group">
+              <h3 class="life-group__title">Campus &amp; Curiosity</h3>
+              <div class="gallery gallery--3">
+                <figure class="reveal gallery__datathon"><img src="./assets/images/datathon-finale.jpg" alt="Zhizheng listening intently in the audience at the Ross Business + Tech Datathon finale" loading="lazy" /></figure>
+                <figure class="reveal"><img src="./assets/images/life-robot-arm.jpg" alt="Zhizheng giving a thumbs up next to a robotic arm in a lab" loading="lazy" /></figure>
+                <figure class="reveal"><img src="./assets/images/about-stormtrooper.jpg" alt="Zhizheng posing with a Michigan-themed stormtrooper on campus" loading="lazy" /></figure>
+              </div>
+            </div>
         </div>
+      </section>
 
-        <!-- THINC -->
-        <div class="experience-card">
-          <img src="./assets/research.png" alt="Experience icon" class="icon" />
-          <div class="experience-content">
-            <h3>Intelligent Thought and Action Lab (THINC)</h3>
-            <span>Undergraduate Student Researcher | February 2024 - September 2024 | Athens, GA</span>
-            <ul>
-              <li>Curated a 6,000+ image dataset, enabling a YOLO model to achieve 99% object detection accuracy.</li>
-              <li>Automated data workflows with 10+ Python scripts for camera calibration and data extraction.</li>
-              <li>Integrated and fine-tuned YOLOv8 into the PrecisionSort software to drive continuous performance gains.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- OSSA -->
-        <div class="experience-card">
-          <img src="./assets/teach.png" alt="Experience icon" class="icon" />
-          <div class="experience-content">
-            <h3>Office for Student Success and Achievement (OSSA)</h3>
-            <span>Peer Tutor (Statistics / Computer Science / Mathematics) | January 2024 - May 2025 | Athens, GA</span>
-            <ul>
-              <li>Provided constructive feedback and guided problem-solving in one-on-one and group Study Pod sessions.</li>
-              <li>Mentored over 50 students in academic strategies, improving critical thinking and analytical skills.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Data Science & AI Camp -->
-        <div class="experience-card">
-          <img src="./assets/datasci.png" alt="Experience icon" class="icon" />
-          <div class="experience-content">
-            <h3>Data Science & Artificial Intelligence Camp (Statistics Department)</h3>
-            <span>Student Assistant | July 2024 | Athens, GA</span>
-            <ul>
-              <li>Guided 30 students through hands-on data science and coding activities, providing troubleshooting and mentorship.</li>
-              <li>Assisted instructors with classroom management and fostered collaboration.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- U.S. Kids Golf -->
-        <div class="experience-card">
-          <img src="./assets/golf.png" alt="Experience icon" class="icon" />
-          <div class="experience-content">
-            <h3>U.S. Kids Golf</h3>
-            <span>Volunteer | May 2021 - July 2025 | Little Rock, AR</span>
-            <ul>
-              <li>Streamlined tournaments for 80+ players by managing registration, awards, and score tracking.</li>
-              <li>Coordinated daily logistics to support staff and enhance the experience for attendees.</li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- Skills Section -->
-    <section id="skills">
-      <p class="section__text__p1">Explore My</p>
-      <h1 class="title">Skills</h1>
-
-      <div class="skills-details-container">
-        <div class="skills-about-containers">
-          
-          <!-- Programming Languages -->
-          <div class="skills-container">
-            <h2>Programming</h2>
-            <div class="article-container">
-              <article>
-                <img src="./assets/checkmark.png" class="icon" alt="" />
-                <div><h3>Python</h3><p>4 yrs</p></div>
-              </article>
-              <article>
-                <img src="./assets/checkmark.png" class="icon" alt="" />
-                <div><h3>R</h3><p>4 yrs</p></div>
-              </article>
-              <article>
-                <img src="./assets/checkmark.png" class="icon" alt="" />
-                <div><h3>SQL</h3><p>3 yrs</p></div>
-              </article>
-              <article>
-                <img src="./assets/checkmark.png" class="icon" alt="" />
-                <div><h3>Java</h3><p>4 yrs</p></div>
-              </article>
-            </div>
-          </div>
-
-          <!-- Tools & Libraries -->
-          <div class="skills-container">
-            <h2>Tools & Libraries</h2>
-            <div class="article-container">
-              <article><img src="./assets/checkmark.png" class="icon" alt="" /><div><h3>NumPy</h3></div></article>
-              <article><img src="./assets/checkmark.png" class="icon" alt="" /><div><h3>Pandas</h3></div></article>
-              <article><img src="./assets/checkmark.png" class="icon" alt="" /><div><h3>TensorFlow</h3></div></article>
-              <article><img src="./assets/checkmark.png" class="icon" alt="" /><div><h3>PyTorch</h3></div></article>
-              <article><img src="./assets/checkmark.png" class="icon" alt="" /><div><h3>Git/GitHub</h3></div></article>
-              <article><img src="./assets/checkmark.png" class="icon" alt="" /><div><h3>Excel & Power BI</h3></div></article>
-            </div>
-          </div>
-
-          <!-- Data Science & ML -->
-          <div class="skills-container">
-            <h2>Data Science & ML</h2>
-            <div class="article-container">
-              <article><img src="./assets/checkmark.png" class="icon" alt="" /><div><h3>Machine Learning</h3></div></article>
-              <article><img src="./assets/checkmark.png" class="icon" alt="" /><div><h3>Deep Learning</h3></div></article>
-              <article><img src="./assets/checkmark.png" class="icon" alt="" /><div><h3>Computer Vision</h3></div></article>
-              <article><img src="./assets/checkmark.png" class="icon" alt="" /><div><h3>Data Visualization</h3></div></article>
-              <article><img src="./assets/checkmark.png" class="icon" alt="" /><div><h3>Predictive Modeling</h3></div></article>
-            </div>
-          </div>
-
-          <!-- Relevant Coursework (optional, condensed) -->
-          <div class="skills-container">
-            <h2>Relevant Coursework</h2>
-            <div class="article-container">
-              <article><img src="./assets/checkmark.png" class="icon" alt="" /><div><h3>Data Science I & II</h3></div></article>
-              <article><img src="./assets/checkmark.png" class="icon" alt="" /><div><h3>Data Mining</h3></div></article>
-              <article><img src="./assets/checkmark.png" class="icon" alt="" /><div><h3>Statistical Inference & Regression</h3></div></article>
-              <article><img src="./assets/checkmark.png" class="icon" alt="" /><div><h3>Artificial Intelligence & NLP</h3></div></article>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-
-
-
-
-    <!-- Projects Section -->
-    <section id="projects">
-      <p class="section__text__p1">Browse My Recent</p>
-      <h1 class="title">Projects</h1>
-
-      <div class="project-details-container">
-        <div class="project-containers">
-          <!-- Project 1 -->
-          <div class="project-card">
-            <img
-              src="./assets/project-1.png"
-              alt="Addressing Data Imbalance Project"
-              class="project-img"
-            />
-            <h2 class="project-title">
-              Addressing Data Imbalance: Upsampling vs. Downsampling on Sport
-              Images
-            </h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2"
-                onclick="window.open('https://www.github.com')"
-              >
-                GitHub
-              </button>
-              <button
-                class="btn btn-color-2"
-                onclick="window.open('https://www.youtube.com')"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-
-          <!-- Project 2 -->
-          <div class="project-card">
-            <img
-              src="./assets/project-2.png"
-              alt="Urban Heat Island Prediction Project"
-              class="project-img"
-            />
-            <h2 class="project-title">
-              Urban Heat Island (UHI) Prediction Project
-            </h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2"
-                onclick="window.open('https://www.github.com')"
-              >
-                GitHub
-              </button>
-              <button
-                class="btn btn-color-2"
-                onclick="window.open('https://www.youtube.com')"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-
-          <!-- Project 3 -->
-          <div class="project-card">
-            <img
-              src="./assets/project-3.png"
-              alt="Stock Market Time Series Forecasting Project"
-              class="project-img"
-            />
-            <h2 class="project-title">Stock Market Time Series Forecasting</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2"
-                onclick="window.open('https://www.github.com')"
-              >
-                GitHub
-              </button>
-              <button
-                class="btn btn-color-2"
-                onclick="window.open('https://www.youtube.com')"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-
-          <!-- Project 4 -->
-          <div class="project-card">
-            <img
-              src="./assets/project-4.png"
-              alt="F-1 Racing Project"
-              class="project-img"
-            />
-            <h2 class="project-title">F-1 Racing</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2"
-                onclick="window.open('https://www.github.com')"
-              >
-                GitHub
-              </button>
-              <button
-                class="btn btn-color-2"
-                onclick="window.open('https://www.youtube.com')"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interests Section -->
-    <section id="interests">
-      <p class="section__text__p1">Dive Into My</p>
-      <h1 class="title">Interests</h1>
-
-      <div class="interests-container">
-        <img
-          src="./assets/zz_interest1.png"
-          alt="Interest 1"
-          class="interest-img"
-        />
-        <img
-          src="./assets/zz_interest2.png"
-          alt="Interest 2"
-          class="interest-img"
-        />
-        <img
-          src="./assets/zz_interest3.png"
-          alt="Interest 3"
-          class="interest-img"
-        />
-        <img
-          src="./assets/zz_interest4.png"
-          alt="Interest 4"
-          class="interest-img"
-        />
-        <img
-          src="./assets/zz_interest5.png"
-          alt="Interest 5"
-          class="interest-img"
-        />
-        <img
-          src="./assets/zz_interest6.png"
-          alt="Interest 6"
-          class="interest-img"
-        />
-        <img
-          src="./assets/zz_interest7.png"
-          alt="Interest 7"
-          class="interest-img"
-        />
-        <img
-          src="./assets/zz_interest8.png"
-          alt="Interest 8"
-          class="interest-img"
-        />
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact">
-      <p class="section__text__p1">Get in Touch</p>
-      <h1 class="title">Contact Me</h1>
-      <div class="contact-info-upper-container">
-        <div class="contact-info-container">
-          <img
-            src="./assets/email.png"
-            alt="Email icon"
-            class="icon contact-icon email-icon"
-          />
-          <p>
-            <a href="mailto:zhizhengwang28@gmail.com"
-              >zhizhengwang28@gmail.com</a
-            >
+      <!-- ========== Contact ========== -->
+      <section class="section contact" id="contact">
+        <div class="container contact__inner reveal">
+          <span class="eyebrow">Contact</span>
+          <h2>Let's build something together.</h2>
+          <p class="section__sub">
+            I'm looking for AI/ML engineering roles and interesting research collaborations.
+            My inbox is always open, whether it's about a role, a project, or a game of Go.
           </p>
+          <div class="hero__cta center">
+            <a class="btn btn--primary btn--lg" href="mailto:zhizhengwang28@gmail.com">Say hello</a>
+            <a class="btn btn--ghost btn--lg" href="https://www.linkedin.com/in/zhizheng-wang28/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+          </div>
+          <p class="contact__email mono">zhizhengwang28@gmail.com</p>
         </div>
-        <div class="contact-info-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="LinkedIn icon"
-            class="icon contact-icon"
-          />
-          <p>
-            <a
-              href="https://www.linkedin.com/in/zhizheng-wang28"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              My LinkedIn
-            </a>
-          </p>
-        </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- Footer -->
-    <footer>
-      <nav>
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#interests">Interests</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-      <p>Copyright &#169; 2025 Zhizheng Wang. All Rights Reserved.</p>
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p>© <span id="year">2026</span> Zhizheng Wang</p>
+        <p class="muted">Designed &amp; built by me · Ann Arbor, MI</p>
+        <a href="#top" class="footer__top">Back to top ↑</a>
+      </div>
     </footer>
 
     <script src="script.js"></script>
