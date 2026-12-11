@@ -78,8 +78,8 @@ body {
 }
 
 /* One Go board (碁盤) behind the whole site: a complete 19×19 board, fixed in place
-   so it stays framed as you scroll. Position: AlphaGo vs Lee Sedol, Game 4 (2016),
-   after move 78, Lee Sedol's famous "hand of God" wedge. */
+   so it stays framed as you scroll. Position: AlphaGo vs Lee Sedol, Game 2 (2016),
+   after move 37, the famous fifth-line shoulder hit. */
 .goban {
   position: fixed;
   z-index: -2;
@@ -114,7 +114,7 @@ body {
 .goban__stones {
   opacity: 1; /* solid stones hide the lines beneath them, like a real board */
 }
-/* a quiet ring that marks move 78 */
+/* a quiet ring that marks move 37 */
 .goban__m37 {
   fill: none;
   stroke: var(--accent);
@@ -848,21 +848,11 @@ ol {
   justify-content: flex-end;
   min-height: 150px;
   padding: 1.5rem;
-  color: #fff;
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  border-bottom: 1px solid var(--hairline);
   overflow: hidden;
   isolation: isolate;
-}
-.project__visual::after {
-  /* faint grid texture */
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: linear-gradient(to top left, #000, transparent 75%);
-  -webkit-mask-image: linear-gradient(to top left, #000, transparent 75%);
 }
 .project__visual .mono {
   position: absolute;
@@ -876,6 +866,7 @@ ol {
   font-size: 1.75rem;
   line-height: 1;
   letter-spacing: -0.03em;
+  color: var(--accent);
   transition: transform 0.35s ease;
   transform-origin: left bottom;
 }
@@ -885,15 +876,8 @@ ol {
 .project__visual span:last-child {
   margin-top: 0.35rem;
   font-size: 0.9rem;
-  opacity: 0.9;
+  color: var(--muted);
 }
-
-.v1 { background: linear-gradient(135deg, #1d3f5e, #2f6f9f); }
-.v2 { background: linear-gradient(135deg, #7a4f22, #b8823a); }
-.v3 { background: linear-gradient(135deg, #1f4a4a, #3a7d78); }
-.v4 { background: linear-gradient(135deg, #2a2f3a, #4b5565); }
-.v5 { background: linear-gradient(135deg, #6e2a26, #b0473a); }
-.v6 { background: linear-gradient(135deg, #33452a, #66804a); }
 
 .project__body {
   display: flex;
