@@ -369,7 +369,11 @@ ol {
 .nav__burger {
   display: none;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 4px;
+  padding: 0;
+  flex-shrink: 0;
 }
 .nav__burger span {
   display: block;
