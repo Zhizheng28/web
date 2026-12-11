@@ -1326,9 +1326,17 @@ ol {
   .gallery--4 {
     grid-template-columns: repeat(2, 1fr);
   }
+  /* phones: taller tiles so faces aren't cut, and the odd photo out shows uncropped */
+  .gallery--3 figure,
+  .gallery--4 figure {
+    aspect-ratio: 3 / 4;
+  }
   .gallery--3 figure:last-child:nth-child(odd) {
     grid-column: span 2;
-    aspect-ratio: 2 / 1;
+    aspect-ratio: auto;
+  }
+  .gallery--3 figure:last-child:nth-child(odd) img {
+    height: auto;
   }
   .more li {
     flex-direction: column;
