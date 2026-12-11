@@ -88,6 +88,12 @@
   // ---- Go board: soft on the home screen, a quiet watermark behind content ----
   const goban = document.querySelector(".goban");
   if (goban) {
+    // wide screens: show the board's rows 2–16 with its side edges; tall screens: fill the screen
+    const svg = goban.querySelector("svg");
+    const fit = () => svg.setAttribute("preserveAspectRatio",
+      window.innerWidth / window.innerHeight >= 1.2 ? "xMidYMid meet" : "xMidYMid slice");
+    window.addEventListener("resize", fit);
+    fit();
     const fadeBoard = () => {
       const t = Math.min(window.scrollY / (window.innerHeight * 0.7), 1);
       goban.style.setProperty("--goban-o", (0.34 - t * 0.2).toFixed(3));

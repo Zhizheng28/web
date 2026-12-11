@@ -31,7 +31,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
@@ -49,8 +49,8 @@
 
   <body>
     <div class="goban" aria-hidden="true">
-      <!-- AlphaGo (B) vs Lee Sedol (W), Game 2, 10 March 2016: position after move 37, AlphaGo's famous fifth-line shoulder hit (P10). Record: homepages.cwi.nl/~aeb/go/games/games/AlphaGo/LeeSedol/2.sgf -->
-      <svg class="goban__board" preserveAspectRatio="xMidYMid slice" viewBox="0 0 860 860" focusable="false">
+      <!-- A simple, classic opening: the Chinese fuseki (Black Q16, R4, R10; White D16, D4). -->
+      <svg class="goban__board" preserveAspectRatio="xMidYMid meet" viewBox="0 80 860 680" focusable="false">
         <defs>
           <linearGradient id="kaya" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stop-color="#efd6a6"/><stop offset=".55" stop-color="#e6c286"/><stop offset="1" stop-color="#dcb16d"/>
@@ -69,8 +69,7 @@
         <path class="goban__lines" d="M78 34V826M34 78H826M122 34V826M34 122H826M166 34V826M34 166H826M210 34V826M34 210H826M254 34V826M34 254H826M298 34V826M34 298H826M342 34V826M34 342H826M386 34V826M34 386H826M430 34V826M34 430H826M474 34V826M34 474H826M518 34V826M34 518H826M562 34V826M34 562H826M606 34V826M34 606H826M650 34V826M34 650H826M694 34V826M34 694H826M738 34V826M34 738H826M782 34V826M34 782H826"/>
         <path class="goban__edge" d="M34 34H826V826H34Z"/>
         <g class="goban__stars"><circle cx="166" cy="166" r="4"/><circle cx="166" cy="430" r="4"/><circle cx="166" cy="694" r="4"/><circle cx="430" cy="166" r="4"/><circle cx="430" cy="430" r="4"/><circle cx="430" cy="694" r="4"/><circle cx="694" cy="166" r="4"/><circle cx="694" cy="430" r="4"/><circle cx="694" cy="694" r="4"/></g>
-        <g class="goban__stones"><circle cx="78" cy="606" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="78" cy="650" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="78" cy="694" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="78" cy="738" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="122" cy="166" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="122" cy="298" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="122" cy="562" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="122" cy="606" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="122" cy="650" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="122" cy="694" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="122" cy="738" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="166" cy="430" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="166" cy="650" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="166" cy="694" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="166" cy="738" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="166" cy="782" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="210" cy="166" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="210" cy="694" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="254" cy="738" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="386" cy="122" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="430" cy="694" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="562" cy="694" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="606" cy="166" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="606" cy="738" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="650" cy="430" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="650" cy="694" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="650" cy="738" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="694" cy="166" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="694" cy="254" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="694" cy="386" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="694" cy="650" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="694" cy="738" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="738" cy="210" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="738" cy="254" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="738" cy="606" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="738" cy="650" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="738" cy="694" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/></g>
-        <circle class="goban__m37" cx="650" cy="430" r="20.9"/>
+        <g class="goban__stones"><circle cx="694" cy="166" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="166" cy="166" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="738" cy="694" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/><circle cx="166" cy="694" r="20.9" fill="url(#stoneW)" filter="url(#stoneShadow)"/><circle cx="738" cy="430" r="20.9" fill="url(#stoneB)" filter="url(#stoneShadow)"/></g>
       </svg>
     </div>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -112,7 +111,7 @@
         <div class="container hero__inner">
           <div class="hero__text reveal">
             <p class="pill"><span class="pill__dot"></span>Open to full-time AI/ML Engineering roles · 2027</p>
-            <h1 class="hero__name">Hi, I'm Zhizheng <span class="hero__alias">(John)</span><span class="accent">.</span></h1>
+            <h1 class="hero__name">Hi, I'm<br /> <span class="hero__fullname">Zhizheng <span class="hero__alias">(John)</span> Wang<span class="accent">.</span></span></h1>
             <p class="hero__role">AI/ML Engineer <span class="muted">M.S. Data Science @ University of Michigan</span></p>
             <p class="hero__tagline">
               I build
@@ -562,38 +561,26 @@
             <li><span class="stone-mark stone-mark--w" aria-hidden="true"></span><span>Once pitched a FinTech app that measures your savings in Chipotle bowls.</span></li>
           </ul>
 
-          <div class="life-group">
-              <h3 class="life-group__title">Go · 围棋</h3>
-              <div class="gallery gallery--3">
-                <figure class="reveal"><img src="./assets/images/life-go-trophy.jpg" alt="Zhizheng holding a first-place trophy at a Go tournament" loading="lazy" /></figure>
-                <figure class="reveal"><img src="./assets/images/life-go-match-2026.jpg" alt="Zhizheng concentrating during a Go match" loading="lazy" /></figure>
-                <figure class="reveal"><img src="./assets/images/life-go-match.jpg" alt="Zhizheng playing Go at a competition" loading="lazy" /></figure>
-              </div>
-            </div>
-            <div class="life-group">
-              <h3 class="life-group__title">Sports</h3>
-              <div class="gallery gallery--3">
-                <figure class="reveal"><img src="./assets/images/life-climbing.jpg" alt="Zhizheng with friends at a rock climbing gym" loading="lazy" /></figure>
-                <figure class="reveal"><img src="./assets/images/life-weightlifting.jpg" alt="Zhizheng working out in a gym" loading="lazy" /></figure>
-                <figure class="reveal"><img src="./assets/images/life-billiards.jpg" alt="Zhizheng playing pool in a team jersey" loading="lazy" /></figure>
-              </div>
-            </div>
-            <div class="life-group">
-              <h3 class="life-group__title">Outdoors</h3>
-              <div class="gallery gallery--3">
-                <figure class="reveal"><img src="./assets/images/life-fishing.jpg" alt="Zhizheng holding a large redfish on a boat" loading="lazy" /></figure>
-                <figure class="reveal"><img src="./assets/images/life-dunes.jpg" alt="Two people walking on sand dunes overlooking a lake" loading="lazy" /></figure>
-                <figure class="reveal"><img src="./assets/images/life-dog.jpg" alt="Zhizheng outdoors with a golden retriever" loading="lazy" /></figure>
-              </div>
-            </div>
-            <div class="life-group">
-              <h3 class="life-group__title">Campus &amp; Curiosity</h3>
-              <div class="gallery gallery--3">
-                <figure class="reveal gallery__datathon"><img src="./assets/images/datathon-finale.jpg" alt="Zhizheng listening intently in the audience at the Ross Business + Tech Datathon finale" loading="lazy" /></figure>
-                <figure class="reveal"><img src="./assets/images/life-robot-arm.jpg" alt="Zhizheng giving a thumbs up next to a robotic arm in a lab" loading="lazy" /></figure>
-                <figure class="reveal"><img src="./assets/images/about-stormtrooper.jpg" alt="Zhizheng posing with a Michigan-themed stormtrooper on campus" loading="lazy" /></figure>
-              </div>
-            </div>
+          <div class="gallery gallery--mosaic">
+              <figure class="reveal"><img src="./assets/images/life-go-trophy.jpg" alt="Zhizheng holding a first-place trophy at a Go tournament" loading="lazy" /></figure>
+              <figure class="reveal"><img src="./assets/images/life-joes-pizza.jpg" alt="Zhizheng and friends at Joe's Pizza in New York" loading="lazy" /></figure>
+              <figure class="reveal"><img src="./assets/images/life-washington-monument.jpg" alt="Zhizheng and friends at the Washington Monument at sunset" loading="lazy" /></figure>
+              <figure class="reveal"><img src="./assets/images/life-fishing.jpg" alt="Zhizheng holding a large redfish on a boat" loading="lazy" /></figure>
+              <figure class="reveal"><img src="./assets/images/life-formal.jpg" alt="Zhizheng with friends at a formal event" loading="lazy" /></figure>
+              <figure class="reveal"><img src="./assets/images/life-bulls-trophy.jpg" alt="Zhizheng holding a basketball next to a championship trophy replica" loading="lazy" /></figure>
+              <figure class="reveal"><img src="./assets/images/life-poster-poet-impersonator.jpg" alt="Zhizheng presenting his Poet Impersonator research poster" loading="lazy" /></figure>
+              <figure class="reveal"><img src="./assets/images/life-weightlifting.jpg" alt="Zhizheng working out in a gym" loading="lazy" /></figure>
+              <figure class="reveal"><img src="./assets/images/life-dunes.jpg" alt="Two people walking on sand dunes overlooking a lake" loading="lazy" /></figure>
+              <figure class="reveal"><img src="./assets/images/life-street-food.jpg" alt="Zhizheng and friends eating street food late at night" loading="lazy" /></figure>
+              <figure class="reveal"><img src="./assets/images/life-go-match-2026.jpg" alt="Zhizheng concentrating during a Go match" loading="lazy" /></figure>
+              <figure class="reveal"><img src="./assets/images/life-overlook.jpg" alt="Zhizheng and friends at a scenic overlook" loading="lazy" /></figure>
+              <figure class="reveal"><img src="./assets/images/life-billiards.jpg" alt="Zhizheng playing pool in a team jersey" loading="lazy" /></figure>
+              <figure class="reveal"><img src="./assets/images/datathon-finale.jpg" alt="Zhizheng listening intently in the audience at the Ross Business + Tech Datathon finale" loading="lazy" /></figure>
+              <figure class="reveal"><img src="./assets/images/life-robot-arm.jpg" alt="Zhizheng giving a thumbs up next to a robotic arm in a lab" loading="lazy" /></figure>
+              <figure class="reveal"><img src="./assets/images/life-climbing.jpg" alt="Zhizheng with friends at a rock climbing gym" loading="lazy" /></figure>
+              <figure class="reveal"><img src="./assets/images/about-stormtrooper.jpg" alt="Zhizheng posing with a Michigan-themed stormtrooper on campus" loading="lazy" /></figure>
+              <figure class="reveal"><img src="./assets/images/life-dog.jpg" alt="Zhizheng outdoors with a golden retriever" loading="lazy" /></figure>
+          </div>
         </div>
       </section>
 
